@@ -1,0 +1,378 @@
+.school-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: rgb(var(--brand-primary) / 1);
+}
+
+.school-loader--page {
+  min-height: 14rem;
+  padding: 2rem 1rem;
+}
+
+.school-loader--compact {
+  min-height: 6rem;
+  padding: 1rem;
+}
+
+.school-loader__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  perspective: 720px;
+}
+
+.school-loader__glow {
+  position: absolute;
+  inset: 18% 12%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(var(--brand-primary) / 0.18),
+    transparent 70%
+  );
+  filter: blur(2px);
+  animation: school-loader-pulse 2.6s ease-in-out infinite;
+}
+
+.school-loader__svg {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+  transform-style: preserve-3d;
+}
+
+.school-loader__desk {
+  fill: rgb(var(--brand-primary) / 0.12);
+}
+
+.school-loader__cover--left {
+  fill: rgb(var(--brand-primary-700) / 1);
+}
+
+.school-loader__cover--right {
+  fill: rgb(var(--brand-primary) / 1);
+}
+
+.school-loader__spine {
+  fill: rgb(var(--brand-sidebar) / 1);
+}
+
+.school-loader__page-base {
+  fill: #f1f5f9;
+  stroke: rgb(var(--brand-primary-200) / 1);
+  stroke-width: 0.8;
+}
+
+.school-loader__page-base--left {
+  opacity: 0.95;
+}
+
+.school-loader__page-base--right {
+  opacity: 0.9;
+}
+
+.school-loader__book {
+  transform-style: preserve-3d;
+}
+
+/*
+ * Shared 2.6s linear timeline (keep page / pencil / ink in lockstep):
+ *  0–46%  rest + write (~1.2s)
+ * 46–90%  flip while pencil lifts & waits (~1.15s)
+ * 90–100% settle + pencil down (~0.25s)
+ */
+.school-loader__page {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: school-loader-flip 2.6s linear infinite;
+}
+
+.school-loader__page-face--front {
+  fill: #f8fafc;
+  stroke: rgb(var(--brand-primary-200) / 1);
+  stroke-width: 1;
+}
+
+.school-loader__fold-shade {
+  fill: rgb(var(--brand-primary) / 0.18);
+  animation: school-loader-fold-shade 2.6s linear infinite;
+}
+
+.school-loader__lines {
+  stroke: rgb(var(--brand-primary-200) / 1);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.school-loader__lines--left {
+  opacity: 0.7;
+}
+
+.school-loader__lines--right {
+  opacity: 0.45;
+}
+
+.school-loader__lines--flip {
+  opacity: 0.75;
+  animation: school-loader-flip-lines 2.6s linear infinite;
+}
+
+.school-loader__ink {
+  fill: none;
+  stroke: rgb(var(--brand-primary) / 0.75);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  animation: school-loader-ink 2.6s linear infinite;
+}
+
+.school-loader__pencil {
+  transform-box: view-box;
+  transform-origin: 86px 40px;
+  animation: school-loader-pencil 2.6s linear infinite;
+}
+
+.school-loader__pencil-body {
+  fill: #fbbf24;
+  stroke: #d97706;
+  stroke-width: 0.6;
+}
+
+.school-loader__pencil-tip {
+  fill: #334155;
+}
+
+.school-loader__pencil-eraser {
+  fill: #fb7185;
+}
+
+.school-loader__pencil-band {
+  stroke: #d97706;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.school-loader__dot {
+  fill: rgb(var(--brand-accent) / 0.85);
+}
+
+.school-loader__dot--a {
+  animation: school-loader-float 2s ease-in-out infinite;
+}
+
+.school-loader__dot--b {
+  animation: school-loader-float 2.2s ease-in-out 0.2s infinite;
+}
+
+.school-loader__dot--c {
+  animation: school-loader-float 1.8s ease-in-out 0.35s infinite;
+}
+
+.school-loader__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #64748b;
+}
+
+/* Page stays at rest while pencil writes, then folds / resets */
+@keyframes school-loader-flip {
+  0%,
+  46% {
+    transform: scaleX(1) skewY(0deg);
+    opacity: 1;
+  }
+  52% {
+    transform: scaleX(0.7) skewY(-6deg);
+    opacity: 1;
+  }
+  60% {
+    transform: scaleX(0.28) skewY(-14deg);
+    opacity: 1;
+  }
+  68% {
+    transform: scaleX(0.04) skewY(-8deg);
+    opacity: 1;
+  }
+  76% {
+    transform: scaleX(-0.4) skewY(10deg);
+    opacity: 1;
+  }
+  84% {
+    transform: scaleX(-0.95) skewY(2deg);
+    opacity: 0.9;
+  }
+  88% {
+    transform: scaleX(-1) skewY(0deg);
+    opacity: 0;
+  }
+  89% {
+    transform: scaleX(1) skewY(0deg);
+    opacity: 0;
+  }
+  94%,
+  100% {
+    transform: scaleX(1) skewY(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes school-loader-fold-shade {
+  0%,
+  46% {
+    opacity: 0.18;
+  }
+  52% {
+    opacity: 0.45;
+  }
+  60% {
+    opacity: 0.75;
+  }
+  68% {
+    opacity: 1;
+  }
+  84%,
+  100% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes school-loader-flip-lines {
+  0%,
+  46% {
+    opacity: 0.75;
+  }
+  60%,
+  100% {
+    opacity: 0.12;
+  }
+}
+
+/*
+ * Pencil: scribble while page rests → lift as flip starts → hover
+ * through the turn → come back down after page rests again.
+ */
+@keyframes school-loader-pencil {
+  /* Write phase (page at rest) */
+  0% {
+    transform: translate(0, 2px) rotate(-2deg);
+  }
+  8% {
+    transform: translate(-7px, 5px) rotate(-10deg);
+  }
+  16% {
+    transform: translate(5px, 8px) rotate(8deg);
+  }
+  24% {
+    transform: translate(-8px, 10px) rotate(-12deg);
+  }
+  32% {
+    transform: translate(4px, 6px) rotate(5deg);
+  }
+  40% {
+    transform: translate(-5px, 8px) rotate(-8deg);
+  }
+  46% {
+    transform: translate(1px, 3px) rotate(0deg);
+  }
+  /* Lift as page begins to flip */
+  52% {
+    transform: translate(10px, -14px) rotate(-18deg);
+  }
+  /* Hover / wait while page turns */
+  60%,
+  84% {
+    transform: translate(12px, -12px) rotate(-14deg);
+  }
+  90% {
+    transform: translate(10px, -11px) rotate(-12deg);
+  }
+  /* Descend once page is back at rest */
+  96%,
+  100% {
+    transform: translate(0, 2px) rotate(-2deg);
+  }
+}
+
+/* Ink only draws during the write/rest phase */
+@keyframes school-loader-ink {
+  0% {
+    stroke-dashoffset: 28;
+    opacity: 0.2;
+  }
+  6% {
+    stroke-dashoffset: 28;
+    opacity: 0.9;
+  }
+  42% {
+    stroke-dashoffset: 0;
+    opacity: 0.95;
+  }
+  46% {
+    stroke-dashoffset: 0;
+    opacity: 0.55;
+  }
+  52% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  53%,
+  100% {
+    stroke-dashoffset: 28;
+    opacity: 0;
+  }
+}
+
+@keyframes school-loader-float {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+@keyframes school-loader-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .school-loader__glow,
+  .school-loader__page,
+  .school-loader__fold-shade,
+  .school-loader__lines--flip,
+  .school-loader__ink,
+  .school-loader__pencil,
+  .school-loader__dot--a,
+  .school-loader__dot--b,
+  .school-loader__dot--c {
+    animation: none !important;
+  }
+
+  .school-loader__page {
+    opacity: 0.92;
+    transform: none;
+  }
+
+  .school-loader__ink {
+    stroke-dashoffset: 0;
+    opacity: 0.7;
+  }
+}

@@ -1,0 +1,20 @@
+/** Re-exports for lazy imports and ReportsHub. */
+export { AllSchoolsPage } from './AllSchoolsPage';
+export { CreateSchoolPage } from './CreateSchoolPage';
+export { SubscriptionsPage } from './SubscriptionsPage';
+export { ApprovalsPage } from './ApprovalsPage';
+export { PlanManagementPage } from './PlanManagementPage';
+export { ModuleManagementPage } from './ModuleManagementPage';
+export { PaymentsPage } from './PaymentsPage';
+export { InvoicesPage } from './InvoicesPage';
+export { PlatformConfigurationPage } from './PlatformConfigurationPage';
+export { AppearancePage } from './AppearancePage';
+export { MasterMenusPage } from './MasterMenusPage';
+export { UsersRolesPage } from './UsersRolesPage';
+export { PlatformReportsPage } from './PlatformReportsPage';
+export { AuditLogsPage } from './AuditLogsPage';
+export { PlatformDashboard } from './PlatformDashboard';
+export { SchoolDetailPage } from './school/SchoolDetailPage';
+export { AnnouncementsPage } from './AnnouncementsPage';
+export { PlatformAdminsPage } from './PlatformAdminsPage';
+export { SystemHealthPage } from './SystemHealthPage';
